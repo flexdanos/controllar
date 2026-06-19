@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Remote Control — Step 2</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Remote Control <span class="badge">learning build</span></h1>
+      <p class="step">Step 2 — connect two machines and stream one screen to the other.</p>
+    </header>
+
+    <!-- HOME: choose a mode and connection details -->
+    <section id="home" class="view">
+      <div class="card">
+        <label>
+          Signaling server
+          <input id="serverUrl" type="text" value="ws://localhost:3000" />
+        </label>
+        <label>
+          Room code (must match on both sides)
+          <input id="roomCode" type="text" value="1234" />
+        </label>
+        <div class="mode-buttons">
+          <button id="hostBtn">Host · share my screen</button>
+          <button id="controllerBtn" class="secondary">Controller · view a screen</button>
+        </div>
+        <p class="hint">
+          Same PC: open this app twice, pick Host in one and Controller in the
+          other, same room code.<br />
+          Two PCs: run <code>npm run signal</code> on one, put its
+          <code>ws://&lt;ip&gt;:3000</code> address in the other.
+        </p>
+      </div>
+    </section>
+
+    <!-- SESSION: active connection -->
+    <section id="session" class="view hidden">
+      <div class="controls">
+        <span id="role" class="role">—</span>
+        <span id="status" class="status">idle</span>
+        <button id="hangupBtn" class="danger">Disconnect</button>
+      </div>
+      <video id="screen" autoplay playsinline muted></video>
+      <p id="hostNote" class="hint hidden">
+        You are sharing this screen. The viewer can see everything here.
+      </p>
+    </section>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
